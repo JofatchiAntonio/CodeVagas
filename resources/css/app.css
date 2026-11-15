@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   CodeVagas — "Editorial Ink" design tokens
+   Dominant: paper + ink (warm neutrals). Accent: cobalt. Semantic: status only.
+   ========================================================================== */
+:root {
+    --paper: 244 241 234; /* #F4F1EA */
+    --surface: 251 250 246; /* #FBFAF6 */
+    --ink: 22 20 15; /* #16140F */
+    --ink-muted: 90 85 72; /* #5A5548 */
+    --line: 22 20 15; /* used at low opacity for hairlines */
+    --accent: 31 61 232; /* #1F3DE8 */
+    --accent-strong: 21 40 184; /* #1528B8 */
+    --accent-tint: 233 236 254; /* #E9ECFE */
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display font-semibold tracking-tight text-ink;
+        font-optical-sizing: auto;
+    }
+
+    ::selection {
+        background-color: rgb(var(--accent) / 0.18);
+        color: rgb(var(--accent-strong));
+    }
+
+    :focus-visible {
+        outline: 2px solid rgb(var(--accent));
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .cv-container {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+
+    /* Tracked uppercase label that sits above every section — the editorial
+       "kicker" that anchors the whole identity. */
+    .cv-eyebrow {
+        @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent;
+    }
+
+    .cv-rule {
+        @apply border-0 border-t border-line;
+    }
+
+    .cv-card {
+        @apply rounded-lg border border-line bg-surface shadow-card;
+    }
+
+    .cv-card-hover {
+        @apply transition duration-200 hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-lift;
+    }
+
+    .cv-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .cv-btn-primary {
+        @apply bg-accent text-white hover:bg-accent-strong active:translate-y-px;
+        box-shadow: 3px 3px 0 0 rgb(var(--ink) / 1);
+    }
+
+    .cv-btn-primary:active {
+        box-shadow: 1px 1px 0 0 rgb(var(--ink) / 1);
+    }
+
+    .cv-btn-ghost {
+        @apply border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink/5;
+    }
+
+    .cv-btn-quiet {
+        @apply px-3 py-2 text-ink-muted hover:text-ink;
+    }
+
+    .cv-input {
+        @apply mt-2 block w-full rounded-md border-line bg-surface text-ink shadow-sm placeholder:text-ink-muted/60 focus:border-accent focus:ring-accent;
+    }
+
+    .cv-badge {
+        @apply inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .cv-badge-accent {
+        @apply border-accent/20 bg-accent-tint text-accent-strong;
+    }
+
+    .cv-badge-neutral {
+        @apply border-line bg-ink/5 text-ink-muted;
+    }
+
+    .cv-badge-success {
+        @apply border-emerald-600/20 bg-emerald-50 text-emerald-700;
+    }
+
+    .cv-badge-warning {
+        @apply border-amber-600/20 bg-amber-50 text-amber-700;
+    }
+
+    .cv-badge-danger {
+        @apply border-rose-600/20 bg-rose-50 text-rose-700;
+    }
+
+    .cv-link {
+        @apply font-semibold text-accent underline-offset-4 transition hover:text-accent-strong hover:underline;
+    }
+}
+
+@layer utilities {
+    @keyframes cv-rise {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .cv-rise {
+        animation: cv-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    /* Slightly inset "grain" via a repeating radial — used on dark panels. */
+    .cv-grain {
+        background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+        background-size: 3px 3px;
+    }
+}
+
+/* ==========================================================================
+   Animated preloader — "Editorial Ink"
+   An ink curtain that stamps in the masthead, then lifts to reveal the page.
+   Progressive enhancement: it stays hidden unless the inline script (shipped
+   with the component) marks <html class="cv-loading">. No JS → no overlay.
+   ========================================================================== */
+.cv-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(var(--ink));
+    opacity: 1;
+    transition: opacity 0.45s ease;
+}
+
+html.cv-loading .cv-preloader {
+    display: flex;
+}
+
+html.cv-loading.cv-loaded .cv-preloader {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cv-preloader__mark {
+    display: block;
+    color: rgb(var(--accent-tint));
+    animation: cv-stamp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.cv-preloader__slogan,
+.cv-preloader__track {
+    animation: cv-preloader-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.cv-preloader__slogan {
+    animation-delay: 0.12s;
+}
+
+.cv-preloader__track {
+    animation-delay: 0.26s;
+    position: relative;
+    display: block;
+    height: 2px;
+    width: 11rem;
+    overflow: hidden;
+    border-radius: 1px;
+    background-color: rgb(var(--paper) / 0.16);
+}
+
+.cv-preloader__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 42%;
+    border-radius: 1px;
+    background-color: rgb(var(--accent));
+    animation: cv-sweep 1.15s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+}
+
+@keyframes cv-stamp {
+    from {
+        opacity: 0;
+        transform: scale(0.86) rotate(-2deg);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes cv-preloader-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes cv-sweep {
+    from {
+        transform: translateX(-115%);
+    }
+    to {
+        transform: translateX(315%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Keep the preloader calm: a static masthead with a settled rule. */
+    .cv-preloader__mark,
+    .cv-preloader__slogan,
+    .cv-preloader__track {
+        animation: none !important;
+    }
+
+    .cv-preloader__bar {
+        animation: none !important;
+        width: 100%;
+        opacity: 0.55;
+    }
+}
