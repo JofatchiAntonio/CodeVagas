@@ -7,9 +7,9 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts: Figtree (corpo) + Fraunces (display editorial) -->
+        <!-- Fonts: Poppins (corpo/display) + Instrument Serif (editorial) -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700|fraunces:400,500,600,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700,800|instrument-serif:400&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -17,7 +17,8 @@
     <body class="font-sans antialiased text-ink">
         <x-preloader />
 
-        <div class="min-h-screen bg-paper">
+        {{-- A navbar é fixed; o offset evita que o conteúdo fique sob o header. --}}
+        <div class="min-h-screen bg-paper pt-[91px] lg:pt-[105px]">
             @include('layouts.navigation')
 
             @isset($header)
@@ -39,5 +40,7 @@
                 </div>
             </footer>
         </div>
+
+        <x-incoming-call />
     </body>
 </html>

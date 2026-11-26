@@ -19,8 +19,12 @@ class RegisteredUserController extends Controller
 {
     public function create(Request $request): View
     {
+        $selectedRole = $request->query('role');
+
         return view('auth.register', [
-            'selectedRole' => $request->query('role', 'candidate'),
+            'selectedRole' => in_array($selectedRole, ['candidate', 'company'], true)
+                ? $selectedRole
+                : 'candidate',
         ]);
     }
 

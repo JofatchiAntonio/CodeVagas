@@ -5,7 +5,7 @@
         <p class="mt-2 text-sm leading-6 text-ink-muted">Encontre a oportunidade certa ou publique as suas vagas.</p>
     </div>
 
-    <form method="POST" action="{{ route('register') }}" class="space-y-5" x-data="{ role: '{{ old('role', $selectedRole ?? 'candidate') }}' }">
+    <form method="POST" action="{{ route('register') }}" class="space-y-5" x-data="{ role: @js(old('role', $selectedRole ?? 'candidate')) }">
         @csrf
 
         <div>

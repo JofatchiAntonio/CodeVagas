@@ -33,7 +33,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
@@ -44,6 +44,32 @@ return [
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
+            'report' => false,
+        ],
+
+        // Documentos pessoais e materiais privados nunca devem usar o disco
+        // público nem ser servidos por rotas sem autorização.
+        'cv' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/cv'),
+            'serve' => false,
+            'throw' => true,
+            'report' => false,
+        ],
+
+        'verification' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/verification'),
+            'serve' => false,
+            'throw' => true,
+            'report' => false,
+        ],
+
+        'materials' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/materials'),
+            'serve' => false,
+            'throw' => true,
             'report' => false,
         ],
 

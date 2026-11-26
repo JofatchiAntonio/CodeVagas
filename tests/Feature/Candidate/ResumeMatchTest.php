@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\Candidate;
 use App\Models\Company;
 use App\Models\Job;
+use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -19,16 +20,23 @@ class ResumeMatchTest extends TestCase
 
     public function test_applying_extracts_the_resume_text_and_computes_the_match(): void
     {
-        Storage::fake('public');
+        Storage::fake('cv');
 
         $user = User::factory()->create(['role' => 'candidate']);
         $candidate = Candidate::create(['user_id' => $user->id]);
+        $candidate->skills()->attach(Skill::create(['name' => 'Laravel'])->id);
+        $candidate->skills()->attach(Skill::create(['name' => 'PHP'])->id);
 
         $companyUser = User::factory()->create(['role' => 'company']);
         $company = Company::create([
             'user_id' => $companyUser->id,
             'company_name' => 'Empresa de teste',
         ]);
+        $company->forceFill([
+            'verification_status' => 'verified',
+            'verified_at' => now(),
+            'slug' => 'empresa-de-teste',
+        ])->save();
         $job = Job::create([
             'company_id' => $company->id,
             'title' => 'Desenvolvedor Laravel',
@@ -37,6 +45,7 @@ class ResumeMatchTest extends TestCase
             'keywords' => 'PHP, Laravel',
             'work_mode' => 'remote',
             'status' => 'open',
+            'moderation_status' => 'approved',
         ]);
 
         $file = new UploadedFile(

@@ -27,6 +27,9 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
+            'blocked_at' => 'datetime',
+            'last_login_at' => 'datetime',
         ];
     }
 
@@ -40,5 +43,25 @@ class User extends Authenticatable
     public function candidate()
     {
         return $this->hasOne(Candidate::class);
+    }
+
+    public function appNotifications()
+    {
+        return $this->hasMany(Notification::class)->latest();
+    }
+
+    public function unreadAppNotifications()
+    {
+        return $this->hasMany(Notification::class)->whereNull('read_at')->latest();
+    }
+
+    public function auditLogs()
+    {
+        return $this->hasMany(AuditLog::class);
+    }
+
+    public function quizAttempts()
+    {
+        return $this->hasMany(QuizAttempt::class);
     }
 }

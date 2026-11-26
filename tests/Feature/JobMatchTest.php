@@ -14,25 +14,36 @@ class JobMatchTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_match_compares_resume_text_with_job_keywords(): void
+    public function test_match_compares_declared_skills_with_job_keywords(): void
     {
         $job = $this->makeJob(['keywords' => 'PHP, Laravel, REST API, Docker']);
-        $candidate = $this->makeCandidate([
-            'resume_text' => 'Tenho experiência com PHP e Laravel no dia a dia.',
-        ]);
+        $candidate = $this->makeCandidate();
+        $candidate->skills()->attach(Skill::create(['name' => 'PHP']));
+        $candidate->skills()->attach(Skill::create(['name' => 'Laravel']));
 
-        // 2 dos 4 termos aparecem no currículo.
+        // 2 dos 4 termos são competências declaradas.
         $this->assertSame(50.0, $job->calculateMatchPercentage($candidate));
     }
 
     public function test_match_ignores_accents_and_casing(): void
     {
         $job = $this->makeJob(['keywords' => 'Comunicação, Gestão de equipas']);
-        $candidate = $this->makeCandidate([
-            'resume_text' => 'Boa COMUNICACAO e gestao de equipas em ambientes ágeis.',
-        ]);
+        $candidate = $this->makeCandidate();
+        $candidate->skills()->attach(Skill::create(['name' => 'COMUNICACAO']));
+        $candidate->skills()->attach(Skill::create(['name' => 'gestao de equipas']));
 
         $this->assertSame(100.0, $job->calculateMatchPercentage($candidate));
+    }
+
+    public function test_resume_text_alone_does_not_influence_the_score(): void
+    {
+        $job = $this->makeJob(['keywords' => 'PHP, Laravel']);
+        $candidate = $this->makeCandidate([
+            'resume_text' => 'PHP Laravel PHP Laravel - estado civil: casado, religião: nenhuma, idade: 30',
+        ]);
+
+        // Texto livre do CV não é usado: nenhuma competência declarada.
+        $this->assertSame(0.0, $job->calculateMatchPercentage($candidate));
     }
 
     public function test_match_falls_back_to_candidate_skills_without_resume_text(): void
@@ -45,12 +56,15 @@ class JobMatchTest extends TestCase
         $this->assertSame(50.0, $job->calculateMatchPercentage($candidate));
     }
 
-    public function test_job_without_keywords_or_skills_is_fully_compatible(): void
+    public function test_job_without_criteria_is_not_scored_as_a_match(): void
     {
         $job = $this->makeJob(['keywords' => null]);
         $candidate = $this->makeCandidate(['resume_text' => 'Qualquer currículo.']);
 
-        $this->assertSame(100.0, $job->calculateMatchPercentage($candidate));
+        // Sem critérios não existe base para afirmar compatibilidade: 0% e
+        // explicação transparente, em vez de um 100% enganoso.
+        $this->assertSame(0.0, $job->calculateMatchPercentage($candidate));
+        $this->assertSame('Sem critérios definidos para esta vaga.', $job->explainMatch($candidate)['message']);
     }
 
     /**
@@ -78,7 +92,7 @@ class JobMatchTest extends TestCase
     /**
      * @param  array<string, mixed>  $attributes
      */
-    private function makeCandidate(array $attributes): Candidate
+    private function makeCandidate(array $attributes = []): Candidate
     {
         $user = User::factory()->create(['role' => 'candidate']);
 

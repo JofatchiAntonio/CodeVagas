@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\Candidate;
 use App\Models\Company;
 use App\Models\Job;
+use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -31,8 +32,8 @@ class JobApplicationsTest extends TestCase
             'status' => 'open',
         ]);
 
-        $high = $this->makeApplicant('Ana Alta', 'Experiência com PHP e Laravel.');
-        $low = $this->makeApplicant('Beto Baixo', 'Apenas PHP no currículo.');
+        $high = $this->makeApplicant('Ana Alta', ['PHP', 'Laravel']);
+        $low = $this->makeApplicant('Beto Baixo', ['PHP']);
 
         foreach ([$high, $low] as $candidate) {
             Application::create([
@@ -107,13 +108,18 @@ class JobApplicationsTest extends TestCase
             ->assertForbidden();
     }
 
-    private function makeApplicant(string $name, string $resumeText): Candidate
+    /**
+     * @param  array<int, string>  $skills
+     */
+    private function makeApplicant(string $name, array $skills): Candidate
     {
         $user = User::factory()->create(['role' => 'candidate', 'name' => $name]);
+        $candidate = Candidate::create(['user_id' => $user->id]);
 
-        return Candidate::create([
-            'user_id' => $user->id,
-            'resume_text' => $resumeText,
-        ]);
+        foreach ($skills as $skill) {
+            $candidate->skills()->attach(Skill::firstOrCreate(['name' => $skill])->id);
+        }
+
+        return $candidate;
     }
 }

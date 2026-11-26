@@ -30,5 +30,7 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $companyUser->id],
             ['company_name' => 'CodeVagas Parceiros'],
         );
+
+        $this->call(LearningCourseSeeder::class);
     }
 }

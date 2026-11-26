@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,7 +22,22 @@ class Job extends Model
         'work_mode',
         'location',
         'status',
+        'salary_min',
+        'salary_max',
+        'salary_currency',
+        'experience_level',
+        'moderation_status',
+        'moderation_notes',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'salary_min' => 'decimal:2',
+            'salary_max' => 'decimal:2',
+            'moderated_at' => 'datetime',
+        ];
+    }
 
     public function company()
     {
@@ -43,36 +60,98 @@ class Job extends Model
         return $this->hasMany(Application::class);
     }
 
-    // Calcula a compatibilidade entre o currículo do candidato e as
-    // palavras-chave (e competências) definidas pela empresa na vaga.
+    public function interviews()
+    {
+        return $this->hasMany(Interview::class);
+    }
+
+    public function reports()
+    {
+        return $this->hasMany(JobReport::class);
+    }
+
+    public function moderator()
+    {
+        return $this->belongsTo(User::class, 'moderated_by');
+    }
+
+    #[Scope]
+    protected function visibleToCandidates(Builder $query): Builder
+    {
+        return $query
+            ->where('status', 'open')
+            ->where('moderation_status', 'approved')
+            ->whereHas('company', fn (Builder $companyQuery): Builder => $companyQuery
+                ->where('verification_status', 'verified'));
+    }
+
+    #[Scope]
+    protected function pendingModeration(Builder $query): Builder
+    {
+        return $query->where('moderation_status', 'pending');
+    }
+
+    /**
+     * Calcula a compatibilidade entre o currículo do candidato e as
+     * palavras-chave (e competências) definidas pela empresa na vaga.
+     */
     public function calculateMatchPercentage(Candidate $candidate): float
     {
+        return $this->explainMatch($candidate)['score'];
+    }
+
+    /**
+     * Devolve uma explicação transparente da compatibilidade. Nunca toma
+     * decisões sobre contratação: apenas descreve critérios relacionados
+     * com a vaga e o que foi encontrado no perfil do candidato.
+     *
+     * @return array{score: float, criteria_count: int, matched: array<int, string>, missing: array<int, string>, message: string}
+     */
+    public function explainMatch(Candidate $candidate): array
+    {
+        $candidate->loadMissing('skills');
+        $this->loadMissing('skills');
         $terms = $this->matchTerms();
 
-        // Sem termos de referência, a vaga é considerada 100% compatível.
-        if (empty($terms)) {
-            return 100.00;
+        if ($terms === []) {
+            return [
+                'score' => 0.0,
+                'criteria_count' => 0,
+                'matched' => [],
+                'missing' => [],
+                'message' => 'Sem critérios definidos para esta vaga.',
+            ];
         }
 
-        $resumeText = $this->normalize((string) $candidate->resume_text);
+        // Apenas competências declaradas são usadas: texto livre do CV pode
+        // conter atributos protegidos (ver config/trust.php).
+        $candidateSkills = $candidate->skills
+            ->map(fn (Skill $skill): string => $this->normalize($skill->name))
+            ->filter()
+            ->values()
+            ->all();
 
-        // Se ainda não foi possível extrair o texto do currículo,
-        // recorre às competências assinaladas no perfil do candidato.
-        if ($resumeText === '') {
-            return $this->matchByCandidateSkills($candidate, $terms);
-        }
-
-        $matched = 0;
+        $matched = [];
+        $missing = [];
 
         foreach ($terms as $term) {
             $needle = $this->normalize($term);
+            $found = $needle !== '' && in_array($needle, $candidateSkills, true);
 
-            if ($needle !== '' && str_contains($resumeText, $needle)) {
-                $matched++;
+            if ($found) {
+                $matched[] = $term;
+            } else {
+                $missing[] = $term;
             }
         }
 
-        return round(($matched / count($terms)) * 100, 2);
+        return [
+            'score' => round((count($matched) / count($terms)) * 100, 2),
+            'criteria_count' => count($terms),
+            'matched' => $matched,
+            'missing' => $missing,
+            'message' => count($matched).' de '.count($terms).' critérios da vaga encontrados no perfil.',
+        ];
     }
 
     /**
@@ -131,26 +210,6 @@ class Job extends Model
         }
 
         return $unique;
-    }
-
-    /**
-     * @param  array<int, string>  $terms
-     */
-    private function matchByCandidateSkills(Candidate $candidate, array $terms): float
-    {
-        $normalizedTerms = array_map(fn (string $term): string => $this->normalize($term), $terms);
-
-        $matched = 0;
-
-        foreach ($candidate->skills as $skill) {
-            $normalizedSkill = $this->normalize($skill->name);
-
-            if ($normalizedSkill !== '' && in_array($normalizedSkill, $normalizedTerms, true)) {
-                $matched++;
-            }
-        }
-
-        return round(($matched / count($terms)) * 100, 2);
     }
 
     /**

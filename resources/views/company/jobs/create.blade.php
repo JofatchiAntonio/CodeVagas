@@ -36,6 +36,29 @@
                     </div>
                 </div>
 
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <div>
+                        <x-input-label for="experience_level" value="Nível de experiência" />
+                        <select id="experience_level" name="experience_level" class="cv-input">
+                            @foreach (['internship' => 'Estágio', 'junior' => 'Júnior', 'mid' => 'Médio', 'senior' => 'Sénior', 'lead' => 'Liderança'] as $value => $label)
+                                <option value="{{ $value }}" @selected(old('experience_level', 'junior') === $value)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <x-input-label for="salary_currency" value="Moeda" />
+                        <x-text-input id="salary_currency" name="salary_currency" :value="old('salary_currency', 'AOA')" maxlength="3" />
+                    </div>
+                    <div>
+                        <x-input-label for="salary_min" value="Salário mínimo" />
+                        <x-text-input id="salary_min" name="salary_min" type="number" step="0.01" min="0" :value="old('salary_min')" />
+                    </div>
+                    <div>
+                        <x-input-label for="salary_max" value="Salário máximo" />
+                        <x-text-input id="salary_max" name="salary_max" type="number" step="0.01" min="0" :value="old('salary_max')" />
+                    </div>
+                </div>
+
                 <div>
                     <x-input-label for="description" value="Sobre a oportunidade" />
                     <textarea id="description" name="description" rows="5" class="cv-input leading-6" required placeholder="Descreva as responsabilidades, a equipa e o impacto desta função...">{{ old('description') }}</textarea>
@@ -70,7 +93,7 @@
                 </fieldset>
 
                 <div class="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <p class="text-xs leading-5 text-ink-muted">Revise as informações antes de publicar. Poderá gerir a vaga depois.</p>
+                    <p class="text-xs leading-5 text-ink-muted">A vaga será enviada para moderação antes de ficar visível aos candidatos.</p>
                     <x-primary-button>
                         Publicar vaga
                         <span aria-hidden="true">&rarr;</span>

@@ -39,28 +39,20 @@
         root.classList.add('cv-loading');
 
         var done = false;
-        var startedAt = Date.now();
 
         function finish() {
             if (done) return;
             done = true;
-            root.classList.add('cv-loaded');
-            window.setTimeout(function () {
-                root.classList.remove('cv-loading', 'cv-loaded');
-            }, 600);
+            root.classList.remove('cv-loading', 'cv-loaded');
         }
 
-        function ready() {
-            // A full 3s curtain — it only plays once, on entry to the site.
-            var minimum = 3000;
-            window.setTimeout(finish, Math.max(0, minimum - (Date.now() - startedAt)));
-        }
+        // Two hard cuts like the reference: white → ink at 1.52s, ink → page
+        // at 2.00s. The capture clock runs ~400 ms behind performance.now().
+        window.setTimeout(function () {
+            if (!done) root.classList.add('cv-loaded');
+        }, Math.max(0, 1920 - performance.now()));
 
-        if (document.readyState === 'complete') {
-            ready();
-        } else {
-            window.addEventListener('load', ready, { once: true });
-        }
+        window.setTimeout(finish, Math.max(0, 2400 - performance.now()));
 
         // Safety net: the curtain can never trap the page.
         window.setTimeout(finish, 6000);

@@ -1,128 +1,147 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <a href="{{ route('company.jobs.index') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:text-accent-strong">
-                    <span aria-hidden="true">&larr;</span>
-                    Minhas vagas
-                </a>
-                <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{{ $job->title }}</h1>
-                <p class="mt-2 text-sm text-ink-muted">Candidatos ordenados pela compatibilidade com o currículo enviado.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="cv-badge {{ $job->status === 'open' ? 'cv-badge-success' : 'cv-badge-neutral' }}">
-                    {{ $job->status === 'open' ? 'Aberta' : 'Encerrada' }}
-                </span>
-                <span class="cv-badge cv-badge-accent">
-                    @switch($job->work_mode)
-                        @case('on_site') Presencial @break
-                        @case('hybrid') Híbrido @break
-                        @default Remoto
-                    @endswitch
-                </span>
-                @if ($job->location)
-                    <span class="cv-badge cv-badge-neutral">{{ $job->location }}</span>
-                @endif
-            </div>
-        </div>
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+            Vaga: {{ $job->title }}
+        </h2>
     </x-slot>
 
-    <div class="cv-container space-y-8 pt-10">
-        @if (session('success'))
-            <div role="status" class="cv-badge cv-badge-success px-4 py-3 text-sm">
-                {{ session('success') }}
-            </div>
-        @endif
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 dark:text-gray-100 space-y-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">{{ $job->company->company_name }}</p>
+                            <h3 class="text-lg font-semibold">{{ $job->title }}</h3>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                {{ $job->location }} · {{ ucfirst(str_replace('_', ' ', $job->work_mode ?? '')) }}
+                                @if($job->salary_min || $job->salary_max)
+                                    · {{ number_format($job->salary_min ?? 0, 2, ',', ' ') }} –
+                                    {{ number_format($job->salary_max ?? 0, 2, ',', ' ') }} {{ $job->salary_currency }}
+                                @endif
+                                @if($job->experience_level)
+                                    · {{ ucfirst(str_replace('_', ' ', $job->experience_level)) }}
+                                @endif
+                            </p>
+                            <p class="mt-2 text-xs">
+                                Estado: <strong>{{ $job->status }}</strong> ·
+                                Moderação: <strong>{{ $job->moderation_status }}</strong>
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="{{ route('company.jobs.edit', $job) }}" class="cv-btn cv-btn-primary">{{ __('Editar') }}</a>
+                            @if ($job->status === 'open')
+                                <form method="POST" action="{{ route('company.jobs.close', $job) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="cv-btn cv-btn-ghost" onclick="return confirm('Encerrar esta vaga? As candidaturas permanecem consultáveis.')">Encerrar vaga</button>
+                                </form>
+                            @endif
+                            <form method="POST" action="{{ route('company.jobs.destroy', $job) }}">
+                                @csrf
+                                @method('DELETE')
+                                <x-danger-button type="submit" onclick="return confirm('Tem a certeza?')">{{ __('Eliminar') }}</x-danger-button>
+                            </form>
+                        </div>
+                    </div>
 
-        <section class="cv-card p-6 sm:p-8">
-            <p class="cv-eyebrow">Detalhes da vaga</p>
-            <p class="mt-4 text-sm leading-6 text-ink-muted">{{ $job->description }}</p>
+                    @if (session('success'))
+                        <div class="rounded-md bg-green-50 p-4 text-sm text-green-800">{{ session('success') }}</div>
+                    @endif
 
-            <div class="mt-5 border-t border-line pt-5">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Requisitos</p>
-                <p class="mt-2 text-sm leading-6 text-ink-muted">{{ $job->requirements }}</p>
-            </div>
+                    <div class="prose dark:prose-invert max-w-none">
+                        <p>{{ $job->description }}</p>
+                    </div>
 
-            @if (! empty($job->keywordList()))
-                <div class="mt-5 border-t border-line pt-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Palavras-chave</p>
-                    <div class="mt-3 flex flex-wrap gap-2">
-                        @foreach ($job->keywordList() as $keyword)
-                            <span class="cv-badge cv-badge-accent">{{ $keyword }}</span>
-                        @endforeach
+                    @if($job->requirements)
+                        <div>
+                            <h4 class="font-semibold">Requisitos</h4>
+                            <p class="whitespace-pre-line">{{ $job->requirements }}</p>
+                        </div>
+                    @endif
+
+                    @if($job->benefits)
+                        <div>
+                            <h4 class="font-semibold">Benefícios</h4>
+                            <p class="whitespace-pre-line">{{ $job->benefits }}</p>
+                        </div>
+                    @endif
+
+                    <div>
+                        <h4 class="font-semibold mb-2">Candidaturas ({{ $applications->count() }})</h4>
+                        @if($applications->isEmpty())
+                            <p class="text-sm text-gray-500">Ainda não há candidaturas.</p>
+                        @else
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Candidato</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Compatibilidade</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Estado</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Data</th>
+                                            <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                        @foreach($applications as $application)
+                                            @php
+                                                $match = $explanations[$application->id];
+                                                $interview = $application->interviews
+                                                    ->whereIn('status', ['scheduled', 'completed'])
+                                                    ->sortByDesc('scheduled_at')
+                                                    ->first();
+                                            @endphp
+                                            <tr>
+                                                <td class="px-3 py-2">
+                                                    <a class="underline" href="{{ route('company.candidates.show', $application->candidate) }}">
+                                                        {{ $application->candidate->user->name }}
+                                                    </a>
+                                                    @if($application->candidate->user->email)
+                                                        <div class="text-xs text-gray-500">
+                                                            <a href="mailto:{{ $application->candidate->user->email }}" class="underline">{{ $application->candidate->user->email }}</a>
+                                                        </div>
+                                                    @endif
+                                                </td>
+                                                <td class="px-3 py-2">
+                                                    <span class="font-semibold">{{ number_format($match['score'], 0) }}%</span>
+                                                    <div class="text-xs text-gray-500">{{ $match['message'] }}</div>
+                                                </td>
+                                                <td class="px-3 py-2">{{ ucfirst(str_replace('_', ' ', $application->status)) }}</td>
+                                                <td class="px-3 py-2">{{ $application->created_at->format('d/m/Y H:i') }}</td>
+                                                <td class="px-3 py-2">
+                                                    <div class="flex flex-wrap gap-2 items-center">
+                                                        @if($application->candidate->resume_path && isset($cvUrls[$application->id]))
+                                                            <a class="underline text-sm" href="{{ $cvUrls[$application->id] }}" target="_blank" rel="noopener noreferrer">Ver CV</a>
+                                                        @else
+                                                            <span class="text-xs text-gray-400">Sem CV</span>
+                                                        @endif
+                                                        <a class="underline text-sm" href="{{ route('company.messages.show', $application) }}">Mensagens</a>
+                                                        <a class="underline text-sm" href="{{ route('company.jobs.interviews.index', [$job, $application]) }}">Entrevistas</a>
+                                                        @if($interview)
+                                                            <a class="underline text-sm" href="{{ route('company.jobs.interviews.edit', [$job, $application, $interview]) }}">Última entrevista</a>
+                                                        @endif
+                                                        <form method="POST" action="{{ route('company.jobs.applications.update', [$job, $application]) }}">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                            <select name="status" class="text-sm rounded border-gray-300 dark:bg-gray-700">
+                                                                @foreach(['approved' => 'Aceite', 'rejected' => 'Rejeitado'] as $value => $label)
+                                                                    <option value="{{ $value }}" @selected($application->status === $value)>{{ $label }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <x-primary-button class="ml-1">{{ __('Atualizar') }}</x-primary-button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
                     </div>
                 </div>
-            @endif
-        </section>
-
-        <section>
-            <div class="mb-5 flex items-center justify-between">
-                <h2 class="font-display text-2xl font-semibold text-ink">Candidatos</h2>
-                <span class="text-sm text-ink-muted">
-                    {{ $applications->count() }} {{ $applications->count() === 1 ? 'candidatura' : 'candidaturas' }}
-                </span>
             </div>
-
-            <div class="grid grid-cols-1 gap-5">
-                @forelse ($applications as $application)
-                    @php
-                        $candidate = $application->candidate;
-                        $match = (float) $application->match_percentage;
-                        $matchBar = match (true) {
-                            $match >= 70 => 'bg-emerald-500',
-                            $match >= 40 => 'bg-amber-500',
-                            default => 'bg-rose-500',
-                        };
-                        [$statusLabel, $statusClasses] = match ($application->status) {
-                            'approved' => ['Aprovada', 'cv-badge-success'],
-                            'rejected' => ['Não selecionada', 'cv-badge-danger'],
-                            default => ['Em andamento', 'cv-badge-warning'],
-                        };
-                    @endphp
-
-                    <article class="cv-card p-6 sm:p-8">
-                        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                            <div class="min-w-0 flex-1">
-                                <h3 class="font-display text-xl font-semibold text-ink">
-                                    {{ $candidate?->user?->name ?? 'Candidato' }}
-                                </h3>
-                                @if ($candidate?->headline)
-                                    <p class="mt-1 text-sm text-ink-muted">{{ $candidate->headline }}</p>
-                                @endif
-                                <div class="mt-3 flex flex-wrap items-center gap-2">
-                                    <span class="cv-badge {{ $statusClasses }}">{{ $statusLabel }}</span>
-                                    <span class="cv-badge cv-badge-neutral">
-                                        Etapa: {{ $application->stage?->name ?? 'Aguardando atualização' }}
-                                    </span>
-                                    @if ($candidate?->resume_path)
-                                        <a href="{{ Storage::disk('public')->url($candidate->resume_path) }}" target="_blank" rel="noopener" class="cv-badge cv-badge-accent transition hover:border-accent">
-                                            Ver currículo
-                                            <span aria-hidden="true">&nearr;</span>
-                                        </a>
-                                    @else
-                                        <span class="cv-badge cv-badge-neutral">Sem currículo</span>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <div class="flex shrink-0 flex-col items-center gap-1 rounded-md border border-line bg-ink/5 px-6 py-4">
-                                <span class="font-display text-3xl font-semibold leading-none text-ink">{{ number_format($match, 0) }}%</span>
-                                <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted">Compatibilidade</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-5 h-1.5 w-full overflow-hidden rounded-sm bg-ink/10">
-                            <div class="h-full rounded-sm {{ $matchBar }}" style="width: {{ max(0, min(100, $match)) }}%"></div>
-                        </div>
-                    </article>
-                @empty
-                    <div class="cv-card border-dashed px-6 py-16 text-center">
-                        <p class="cv-eyebrow">Sem candidaturas</p>
-                        <h2 class="mt-4 font-display text-2xl font-semibold text-ink">Ainda não há candidaturas</h2>
-                        <p class="mx-auto mt-2 max-w-md text-sm text-ink-muted">Assim que alguém se candidatar, a compatibilidade com o currículo aparece aqui.</p>
-                    </div>
-                @endforelse
-            </div>
-        </section>
+        </div>
     </div>
 </x-app-layout>

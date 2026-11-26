@@ -50,6 +50,16 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (Auth::user()?->blocked_at) {
+            Auth::logout();
+            $this->session()->invalidate();
+            $this->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => __('Esta conta está bloqueada.'),
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

@@ -19,6 +19,10 @@ class CreateJobTest extends TestCase
             'user_id' => $companyUser->id,
             'company_name' => 'Minha Empresa',
         ]);
+        $company->forceFill([
+            'verification_status' => 'verified',
+            'verified_at' => now(),
+        ])->save();
         $skill = Skill::create(['name' => 'Laravel']);
 
         $response = $this->actingAs($companyUser)->post(route('company.jobs.store'), [
@@ -46,6 +50,27 @@ class CreateJobTest extends TestCase
             ['Inscrição', 'Triagem', 'Entrevista Técnica', 'Proposta', 'Contratado'],
             $job->stages()->pluck('name')->all(),
         );
+    }
+
+    public function test_unverified_company_cannot_publish_a_job(): void
+    {
+        $companyUser = User::factory()->create(['role' => 'company']);
+        Company::create([
+            'user_id' => $companyUser->id,
+            'company_name' => 'Empresa por verificar',
+        ]);
+
+        $this->actingAs($companyUser)
+            ->post(route('company.jobs.store'), [
+                'title' => 'Vaga bloqueada',
+                'description' => 'Descrição.',
+                'requirements' => 'Requisitos.',
+                'keywords' => 'PHP',
+                'work_mode' => 'remote',
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseMissing('jobs_listings', ['title' => 'Vaga bloqueada']);
     }
 
     public function test_candidate_cannot_publish_a_job(): void
