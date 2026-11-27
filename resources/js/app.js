@@ -11,6 +11,8 @@ import './calls';
 
 import './navbar-scroll-state';
 
+import './chapter-rail';
+
 import './landing';
 
 Alpine.start();

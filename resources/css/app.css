@@ -2250,6 +2250,250 @@ html.cv-nav-scrolled body[data-cv-landing]:not(.cv-menu-open) .cv-lb-cta {
     font-size: 12px;
 }
 
+/* ==========================================================================
+   Atlas em Capítulos — leitura lateral, gesto de abertura e inversão de tom.
+
+   A referência organiza a navegação em capítulos de ecrã inteiro com um índice
+   lateral; aqui isso torna-se um índice editorial numerado (traços, não pontos)
+   e um capítulo escuro único. Nenhuma cor, fonte ou composição é transplantada.
+   ========================================================================== */
+[data-cv-landing] .cv-lp-rail {
+    --cv-rail-accent: rgb(var(--accent));
+    position: fixed;
+    top: 50%;
+    right: max(18px, env(safe-area-inset-right, 0px));
+    z-index: 40;
+    display: none;
+    color: rgb(var(--ink) / 0.48);
+    transform: translateY(-50%);
+    transition: color 300ms ease;
+}
+
+[data-cv-landing] .cv-lp-rail.is-on-dark {
+    --cv-rail-accent: rgb(var(--accent-on-dark));
+    color: rgb(var(--paper) / 0.62);
+}
+
+@media (min-width: 1280px) {
+    [data-cv-landing] .cv-lp-rail { display: block; }
+}
+
+[data-cv-landing] .cv-lp-rail__track {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 6px;
+    width: 1px;
+    background-color: currentColor;
+    opacity: 0.35;
+}
+
+[data-cv-landing] .cv-lp-rail__track > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cv-rail-accent);
+    transform: scaleY(0);
+    transform-origin: top center;
+    will-change: transform;
+}
+
+[data-cv-landing] .cv-lp-rail ol {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+[data-cv-landing] .cv-lp-rail a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 14px;
+    color: inherit;
+    text-decoration: none;
+}
+
+[data-cv-landing] .cv-lp-rail__index {
+    flex: none;
+    width: 13px;
+    height: 1px;
+    background-color: currentColor;
+    transition:
+        width 260ms var(--lp-ease-out),
+        background-color 220ms ease;
+}
+
+[data-cv-landing] .cv-lp-rail a.is-active .cv-lp-rail__index,
+[data-cv-landing] .cv-lp-rail a:hover .cv-lp-rail__index,
+[data-cv-landing] .cv-lp-rail a:focus-visible .cv-lp-rail__index {
+    width: 24px;
+    background-color: var(--cv-rail-accent);
+}
+
+[data-cv-landing] .cv-lp-rail__label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+    transition:
+        opacity 220ms ease,
+        transform 220ms var(--lp-ease-out);
+}
+
+[data-cv-landing] .cv-lp-rail a.is-active .cv-lp-rail__label,
+[data-cv-landing] .cv-lp-rail a:hover .cv-lp-rail__label,
+[data-cv-landing] .cv-lp-rail a:focus-visible .cv-lp-rail__label {
+    opacity: 1;
+    transform: none;
+}
+
+/* Gesto de abertura: uma linha que se desenha sob a barra, como um índice a
+   ser traçado. Não replica o logótipo nem a cor da referência. */
+[data-cv-landing] .cv-lp-hero__signal {
+    position: absolute;
+    top: 90px;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    height: 1px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    [data-cv-landing] .cv-lp-hero__signal { top: 105px; }
+}
+
+[data-cv-landing] .cv-lp-hero__signal span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgb(var(--accent-on-dark)) 0%,
+        rgb(var(--accent-on-dark) / 0.55) 62%,
+        transparent 100%
+    );
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: cv-lp-signal-in 1150ms var(--lp-ease-out) 180ms both;
+}
+
+@keyframes cv-lp-signal-in {
+    to { transform: scaleX(1); }
+}
+
+/* Título por linhas mascaradas: cada linha sobe dentro da sua própria caixa. */
+[data-cv-landing] .cv-lp-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+}
+
+[data-cv-landing] .cv-lp-line > span {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    animation: cv-lp-line-up 900ms var(--lp-ease-out) both;
+    animation-delay: calc(var(--lp-line, 0) * 110ms + 140ms);
+}
+
+[data-cv-landing] .cv-lp-line:nth-child(2) > span { --lp-line: 1; }
+[data-cv-landing] .cv-lp-line:nth-child(3) > span { --lp-line: 2; }
+
+@keyframes cv-lp-line-up {
+    to { transform: none; }
+}
+
+/* O "dossiê" do workbench: folhas deslocadas que se alinham ao aproximar o
+   cursor — uma leitura própria do motivo documental da referência. */
+[data-cv-landing] .cv-lp-workbench__card {
+    position: relative;
+    isolation: isolate;
+}
+
+[data-cv-landing] .cv-lp-workbench__card::before,
+[data-cv-landing] .cv-lp-workbench__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid rgb(var(--ink) / 0.16);
+    border-radius: 4px;
+    background-color: rgb(var(--paper));
+    transform: translate3d(8px, 6px, 0) rotate(0.5deg);
+    transition: transform 320ms var(--lp-ease-out);
+}
+
+[data-cv-landing] .cv-lp-workbench__card::after {
+    background-color: rgb(var(--surface));
+    transform: translate3d(15px, 12px, 0) rotate(-0.7deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-cv-landing] .cv-lp-workbench__card:hover::before {
+        transform: translate3d(4px, 3px, 0) rotate(0deg);
+    }
+
+    [data-cv-landing] .cv-lp-workbench__card:hover::after {
+        transform: translate3d(8px, 6px, 0) rotate(-0.2deg);
+    }
+}
+
+/* Inversão de tom no capítulo da comunidade: a mesma identidade, em negativo. */
+[data-cv-landing] .cv-lp-section--ink {
+    background-color: rgb(var(--ink));
+    color: rgb(var(--paper));
+    border-top: 1px solid rgb(var(--paper) / 0.12);
+}
+
+[data-cv-landing] .cv-lp-section--ink .cv-eyebrow,
+[data-cv-landing] .cv-lp-section--ink .cv-lp-section__title em {
+    color: rgb(var(--accent-on-dark));
+}
+
+[data-cv-landing] .cv-lp-section--ink .cv-lp-section__title {
+    color: rgb(var(--paper));
+}
+
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quotes {
+    border-top-color: rgb(var(--paper) / 0.18);
+}
+
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quote blockquote {
+    font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+}
+
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quote p,
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quote p strong,
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quotes__arrow,
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quotes__button {
+    color: rgb(var(--paper) / 0.72);
+}
+
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quotes__arrow,
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quotes__button {
+    border-color: rgb(var(--paper) / 0.24);
+}
+
+[data-cv-landing] .cv-lp-section--ink .cv-lp-quotes__button.is-active {
+    border-color: rgb(var(--accent-on-dark));
+    background-color: rgb(var(--accent-on-dark));
+    color: rgb(var(--ink));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-cv-landing] .cv-lp-section--ink .cv-lp-quotes__arrow:hover,
+    [data-cv-landing] .cv-lp-section--ink .cv-lp-quotes__button:hover {
+        border-color: rgb(var(--paper) / 0.7);
+        color: rgb(var(--paper));
+    }
+}
+
 /* Coreografia de entrada & Scroll reveals ---------------------------------- */
 [data-cv-landing] .cv-lp-enter {
     opacity: 0;
@@ -2413,5 +2657,17 @@ html.cv-nav-scrolled body[data-cv-landing]:not(.cv-menu-open) .cv-lb-cta {
         transition-duration: 0.01ms !important;
         filter: none !important;
         transform: none !important;
+    }
+
+    [data-cv-landing] .cv-lp-line > span,
+    [data-cv-landing] .cv-lp-hero__signal span,
+    [data-cv-landing] .cv-lp-workbench__card::before,
+    [data-cv-landing] .cv-lp-workbench__card::after {
+        animation: none;
+        transform: none;
+    }
+
+    [data-cv-landing] .cv-lp-rail__track > span {
+        transition: none;
     }
 }

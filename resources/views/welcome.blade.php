@@ -262,15 +262,40 @@
             :user="auth()->user()"
         />
 
+        {{-- LINHA DE CAPÍTULOS — leitura lateral do percurso, inspirada na
+             navegação lateral da referência, redesenhada como índice editorial. --}}
+        <nav class="cv-lp-rail" aria-label="Capítulos da página" data-lp-rail>
+            <span class="cv-lp-rail__track" aria-hidden="true"><span data-lp-rail-fill></span></span>
+            <ol>
+                @foreach ([
+                    ['inicio', '01', 'Ponto de partida'],
+                    ['como-funciona', '02', 'Como funciona'],
+                    ['oportunidades', '03', 'Oportunidades'],
+                    ['empresas', '04', 'Empresas'],
+                    ['aprendizagem', '05', 'Aprendizagem'],
+                    ['depoimentos', '06', 'Comunidade'],
+                    ['comecar', '07', 'Próximo passo'],
+                ] as $chapter)
+                    <li>
+                        <a href="#{{ $chapter[0] }}" data-lp-rail-link="{{ $chapter[0] }}" aria-label="Capítulo {{ $chapter[1] }} — {{ $chapter[2] }}">
+                            <span class="cv-lp-rail__index">{{ $chapter[1] }}</span>
+                            <span class="cv-lp-rail__label">{{ $chapter[2] }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ol>
+        </nav>
+
         <main>
             {{-- ACTO I — HERO SECTION --}}
-            <section id="inicio" class="cv-lp-hero" aria-labelledby="cv-lp-title">
+            <section id="inicio" class="cv-lp-hero" aria-labelledby="cv-lp-title" data-lp-chapter="01" data-lp-tone="dark">
+                <div class="cv-lp-hero__signal" aria-hidden="true"><span></span></div>
                 <div class="cv-lp-hero__grid-bg" data-lp-parallax="0.14" aria-hidden="true"></div>
                 <div class="cv-lp-hero__rings" aria-hidden="true"></div>
 
                 <div class="cv-lp-shell cv-lp-hero__wrap">
                     <div class="cv-lp-hero__meta cv-lp-enter" style="--lp-d: 200ms" aria-hidden="true">
-                        <span>ANGOLA · MERCADO DE TALENTO TECH</span>
+                        <span>CAPÍTULO 01 / 07 · O PONTO DE PARTIDA</span>
                         <span>08°50'S 13°14'E · CRITÉRIOS TRANSPARENTES</span>
                     </div>
 
@@ -281,9 +306,10 @@
                                 Talento tech e vagas em Angola
                             </p>
 
-                            <h1 id="cv-lp-title" class="cv-lp-display cv-lp-enter" style="--lp-d: 0ms">
-                                Onde o código<br>
-                                encontra <em>o lugar<br>certo.</em>
+                            <h1 id="cv-lp-title" class="cv-lp-display" data-lp-headline>
+                                <span class="cv-lp-line"><span>Onde o código</span></span>
+                                <span class="cv-lp-line"><span>encontra <em>o lugar</em></span></span>
+                                <span class="cv-lp-line"><span><em>certo.</em></span></span>
                             </h1>
 
                             <p class="cv-lp-lead cv-lp-enter" style="--lp-d: 80ms">
@@ -409,7 +435,7 @@
             </section>
 
             {{-- ACTO II — COMO FUNCIONA --}}
-            <section id="como-funciona" class="cv-lp-section cv-lp-handoff" data-lp-reveal>
+            <section id="como-funciona" class="cv-lp-section cv-lp-handoff" data-lp-reveal data-lp-chapter="02" data-lp-tone="light">
                 <div class="cv-lp-shell">
                     <div class="cv-lp-how-grid">
                         <div class="cv-lp-how__intro">
@@ -483,7 +509,7 @@
             </section>
 
             {{-- ACTO III — OPORTUNIDADES E COMPETÊNCIAS --}}
-            <section id="oportunidades" class="cv-lp-section cv-lp-surface" data-lp-reveal>
+            <section id="oportunidades" class="cv-lp-section cv-lp-surface" data-lp-reveal data-lp-chapter="03" data-lp-tone="light">
                 <div class="cv-lp-shell" data-lp-jobs>
                     <div class="cv-lp-jobs__header">
                         <div>
@@ -599,7 +625,7 @@
             </section>
 
             {{-- ACTO IV — EMPRESAS & ECOSSISTEMA DUAL --}}
-            <section id="empresas" class="cv-lp-section" data-lp-reveal>
+            <section id="empresas" class="cv-lp-section" data-lp-reveal data-lp-chapter="04" data-lp-tone="light">
                 <div class="cv-lp-shell cv-lp-dual" data-lp-dual>
                     <div class="cv-lp-dual__left">
                         <p class="cv-eyebrow">03 / Empresas &amp; Talento</p>
@@ -684,7 +710,7 @@
             </section>
 
             {{-- ACTO V — FUNCIONALIDADES & APRENDIZAGEM --}}
-            <section id="aprendizagem" class="cv-lp-section cv-lp-section--tight" data-lp-reveal>
+            <section id="aprendizagem" class="cv-lp-section cv-lp-section--tight" data-lp-reveal data-lp-chapter="05" data-lp-tone="light">
                 <div class="cv-lp-shell">
                     <div class="cv-lp-learn-grid">
                         <div class="cv-lp-learn__features">
@@ -741,7 +767,7 @@
             </section>
 
             {{-- ACTO VI — DEPOIMENTOS (troca direcional sem salto de layout) --}}
-            <section id="depoimentos" class="cv-lp-section" data-lp-reveal>
+            <section id="depoimentos" class="cv-lp-section cv-lp-section--ink" data-lp-reveal data-lp-chapter="06" data-lp-tone="dark">
                 <div class="cv-lp-shell">
                     <div class="cv-lp-section__head">
                         <p class="cv-eyebrow">05 / Vozes da comunidade</p>
@@ -799,7 +825,7 @@
             </section>
 
             {{-- FECHO --}}
-            <section class="cv-lp-closing" data-lp-reveal>
+            <section id="comecar" class="cv-lp-closing" data-lp-reveal data-lp-chapter="07" data-lp-tone="dark">
                 <div class="cv-lp-shell cv-lp-closing__inner">
                     <div>
                         <p class="cv-eyebrow">O próximo passo</p>
