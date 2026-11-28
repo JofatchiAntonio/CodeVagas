@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <a class="text-sm font-semibold text-accent hover:underline" href="{{ route('learning.index') }}">&larr; Formação</a>
+        <a class="cv-link text-sm" href="{{ route('learning.index') }}">&larr; Formação</a>
         <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">{{ $path->title }}</h2>
     </x-slot>
 
@@ -14,8 +14,8 @@
             @else
                 <ol class="mt-4 space-y-3">
                     @foreach($path->courses as $course)
-                        <li class="rounded-md border border-line p-4">
-                            <a class="font-semibold text-accent hover:underline" href="{{ route('learning.courses.show', $course) }}">
+                        <li class="rounded-md border border-line/10 p-4">
+                            <a class="cv-link" href="{{ route('learning.courses.show', $course) }}">
                                 {{ $loop->iteration }}. {{ $course->title }}
                             </a>
                             @if($course->description)

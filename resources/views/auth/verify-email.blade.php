@@ -6,7 +6,7 @@
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-5 rounded-md border border-emerald-600/20 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+        <div class="cv-alert-success mb-5">
             Enviámos um novo link de verificação para o endereço indicado no registo.
         </div>
     @endif

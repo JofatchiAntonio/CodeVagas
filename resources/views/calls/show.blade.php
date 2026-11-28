@@ -55,7 +55,7 @@
                     @endif
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line px-6 py-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line/10 px-6 py-5">
                     <div>
                         <p class="text-sm font-semibold text-ink">{{ $peer->name }}</p>
                         <p class="text-xs text-ink-muted" x-text="status === 'connected' ? 'Ligação estabelecida' : message"></p>
@@ -85,7 +85,7 @@
                         <button
                             type="button"
                             @click="endCall()"
-                            class="cv-btn bg-red-600 px-4 py-2 text-white hover:bg-red-700"
+                            class="cv-btn bg-rose-700 px-4 py-2 text-white hover:bg-rose-800"
                         >
                             Terminar chamada
                         </button>

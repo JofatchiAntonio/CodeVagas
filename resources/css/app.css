@@ -36,6 +36,20 @@
     --accent-on-dark: 147 197 253; /* #93C5FD — for navy/reversed surfaces */
 }
 
+/* Dark theme reuses the same tokens so every cv-* surface follows the switch. */
+html.dark {
+    color-scheme: dark;
+    --paper: 11 18 32; /* #0B1220 */
+    --surface: 18 28 46; /* #121C2E */
+    --ink: 237 242 250; /* #EDF2FA */
+    --ink-muted: 154 170 192; /* #9AAAC0 */
+    --line: 226 236 250;
+    --accent: 37 99 235; /* kept saturated for white button labels */
+    --accent-strong: 147 197 253; /* readable blue for text on dark */
+    --accent-tint: 24 47 79; /* #182F4F */
+    --accent-on-dark: 29 78 216; /* reversed surfaces become light */
+}
+
 [x-cloak] {
     display: none !important;
 }
@@ -86,7 +100,7 @@
 
 @layer components {
     .cv-container {
-        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
     }
 
     /* Tracked uppercase label that sits above every section — the editorial
@@ -100,11 +114,11 @@
     }
 
     .cv-card {
-        @apply rounded-lg border border-line bg-surface shadow-card;
+        @apply rounded-lg border border-line/10 bg-surface shadow-card;
     }
 
     .cv-card-hover {
-        @apply transition duration-200 hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-lift;
+        @apply transition duration-200 hover:-translate-y-0.5 hover:border-line/25 hover:shadow-lift;
     }
 
     .cv-btn {
@@ -113,11 +127,11 @@
 
     .cv-btn-primary {
         @apply bg-accent text-white hover:bg-accent-strong active:translate-y-px;
-        box-shadow: 3px 3px 0 0 rgb(var(--ink) / 1);
+        box-shadow: 0 8px 18px -10px rgb(var(--accent) / 0.65);
     }
 
     .cv-btn-primary:active {
-        box-shadow: 1px 1px 0 0 rgb(var(--ink) / 1);
+        box-shadow: 0 4px 10px -6px rgb(var(--accent) / 0.65);
     }
 
     .cv-btn-ghost {
@@ -129,11 +143,19 @@
     }
 
     .cv-input {
-        @apply mt-2 block w-full rounded-md border-line bg-surface text-ink shadow-sm placeholder:text-ink-muted/60 focus:border-accent focus:ring-accent;
+        @apply mt-2 block w-full rounded-md border-line/20 bg-surface text-ink shadow-sm placeholder:text-ink-muted/60 focus:border-accent focus:ring-accent;
+    }
+
+    .cv-file-input {
+        @apply block w-full text-xs text-ink-muted;
+    }
+
+    .cv-file-input::file-selector-button {
+        @apply mr-3 cursor-pointer rounded-md border border-line/10 bg-surface px-3 py-2 text-xs font-semibold text-ink;
     }
 
     .cv-badge {
-        @apply inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-semibold;
+        @apply inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold;
     }
 
     .cv-badge-accent {
@@ -141,7 +163,7 @@
     }
 
     .cv-badge-neutral {
-        @apply border-line bg-ink/5 text-ink-muted;
+        @apply border-line/10 bg-ink/5 text-ink-muted;
     }
 
     .cv-badge-success {
@@ -158,6 +180,37 @@
 
     .cv-link {
         @apply font-semibold text-accent-strong underline-offset-4 transition hover:text-ink hover:underline;
+    }
+
+    .cv-alert-success {
+        @apply rounded-md border border-emerald-600/20 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700;
+    }
+
+    .cv-alert-danger {
+        @apply rounded-md border border-rose-600/20 bg-rose-50 px-4 py-3 text-sm text-rose-700;
+    }
+
+    /* Theme switch — kept outside the protected navbar. */
+    .cv-theme-toggle {
+        @apply fixed z-40 grid h-11 w-11 place-items-center rounded-full border border-line/20 bg-surface text-ink shadow-card transition duration-200 hover:border-accent/50 hover:text-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+        bottom: max(1.25rem, env(safe-area-inset-bottom));
+        right: max(1.25rem, env(safe-area-inset-right));
+    }
+
+    .cv-theme-toggle svg {
+        @apply h-5 w-5;
+    }
+
+    .cv-theme-toggle__moon {
+        display: none;
+    }
+
+    html.dark .cv-theme-toggle__sun {
+        display: none;
+    }
+
+    html.dark .cv-theme-toggle__moon {
+        display: block;
     }
 
     /* Generated curriculum — shared by the preview and the print view. */
@@ -178,8 +231,43 @@
     }
 }
 
+/* Dark-theme corrections for the few hard-coded status colours and shadows. */
+html.dark .cv-btn-primary:hover {
+    background-color: rgb(var(--accent));
+    filter: brightness(1.15);
+}
+
+html.dark .cv-badge-success,
+html.dark .cv-alert-success {
+    background-color: rgb(6 78 59 / 0.35);
+    border-color: rgb(52 211 153 / 0.25);
+    color: rgb(110 231 183);
+}
+
+html.dark .cv-badge-warning {
+    background-color: rgb(120 53 15 / 0.35);
+    border-color: rgb(251 191 36 / 0.25);
+    color: rgb(253 230 138);
+}
+
+html.dark .cv-badge-danger,
+html.dark .cv-alert-danger {
+    background-color: rgb(136 19 55 / 0.35);
+    border-color: rgb(251 113 133 / 0.25);
+    color: rgb(253 164 175);
+}
+
+html.dark .shadow-card {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 12px 28px -24px rgb(0 0 0 / 0.9);
+}
+
+html.dark .shadow-lift {
+    box-shadow: 0 18px 36px -26px rgb(0 0 0 / 0.95);
+}
+
 @media print {
-    .no-print {
+    .no-print,
+    .cv-theme-toggle {
         display: none !important;
     }
 

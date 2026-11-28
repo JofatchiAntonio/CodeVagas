@@ -33,17 +33,17 @@
                             · {{ $course->is_published ? 'Publicado' : 'Rascunho' }}
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-3 text-sm font-semibold text-accent">
-                        <a href="{{ route('learning.courses.show', $course) }}">Ver curso &rarr;</a>
+                    <div class="flex flex-wrap gap-2">
+                        <a class="cv-btn cv-btn-ghost px-3 py-2 text-xs" href="{{ route('learning.courses.show', $course) }}">Ver curso &rarr;</a>
                         <form method="POST" action="{{ route('admin.learning.courses.toggle', $course) }}">
                             @csrf
                             @method('PATCH')
-                            <button type="submit">{{ $course->is_published ? 'Retirar publicação' : 'Publicar' }}</button>
+                            <button type="submit" class="cv-btn cv-btn-ghost px-3 py-2 text-xs">{{ $course->is_published ? 'Retirar publicação' : 'Publicar' }}</button>
                         </form>
                         <form method="POST" action="{{ route('admin.learning.courses.destroy', $course) }}" onsubmit="return confirm('Remover este curso e os seus vídeos?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit">Remover</button>
+                            <x-danger-button class="px-3 py-2 text-xs">Remover</x-danger-button>
                         </form>
                     </div>
                 </div>

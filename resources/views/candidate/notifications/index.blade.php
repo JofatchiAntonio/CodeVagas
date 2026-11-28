@@ -37,7 +37,7 @@
                             <form action="{{ route('candidate.notifications.read', $notification) }}" method="POST">
                                 @csrf
                                 @method('PATCH')
-                                <button type="submit" class="text-xs font-semibold text-accent hover:underline">Marcar como lida</button>
+                                <button type="submit" class="cv-link text-xs">Marcar como lida</button>
                             </form>
                         @endif
                     </div>

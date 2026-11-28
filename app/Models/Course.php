@@ -35,6 +35,13 @@ class Course extends Model
         return $this->hasMany(KnowledgeQuiz::class);
     }
 
+    public function firstVideoMaterial(): ?LearningMaterial
+    {
+        return $this->materials->first(
+            fn (LearningMaterial $material): bool => $material->youtubeVideoId() !== null,
+        );
+    }
+
     public function learningPaths()
     {
         return $this->belongsToMany(LearningPath::class, 'learning_path_courses')

@@ -11,7 +11,7 @@
         <section class="cv-card overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-line bg-ink/5 text-xs uppercase tracking-[0.14em] text-ink-muted">
+                    <thead class="border-b border-line/10 bg-ink/5 text-xs uppercase tracking-[0.14em] text-ink-muted">
                         <tr>
                             <th class="px-5 py-4">Data</th>
                             <th class="px-5 py-4">Candidato</th>

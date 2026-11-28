@@ -83,8 +83,8 @@
                     <p class="mt-1 text-sm text-ink-muted">Selecione as competências para ajudar a identificar os perfis mais compatíveis.</p>
                     <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($skills as $skill)
-                            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-line bg-ink/5 px-4 py-3 transition hover:border-accent/40 hover:bg-accent-tint">
-                                <input type="checkbox" name="skills[]" value="{{ $skill->id }}" @checked(in_array($skill->id, old('skills', []))) class="rounded-sm border-line text-accent shadow-sm focus:ring-accent">
+                            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-line/10 bg-ink/5 px-4 py-3 transition hover:border-accent/40 hover:bg-accent-tint">
+                                <input type="checkbox" name="skills[]" value="{{ $skill->id }}" @checked(in_array($skill->id, old('skills', []))) class="rounded-sm border-line/10 text-accent shadow-sm focus:ring-accent">
                                 <span class="text-sm font-medium text-ink">{{ $skill->name }}</span>
                             </label>
                         @endforeach
@@ -92,7 +92,7 @@
                     <x-input-error :messages="$errors->get('skills')" class="mt-2" />
                 </fieldset>
 
-                <div class="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col-reverse gap-3 border-t border-line/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <p class="text-xs leading-5 text-ink-muted">A vaga será enviada para moderação antes de ficar visível aos candidatos.</p>
                     <x-primary-button>
                         Publicar vaga

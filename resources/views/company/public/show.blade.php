@@ -16,7 +16,7 @@
                 <p class="mt-8 max-w-3xl text-sm leading-7 text-ink-muted">{{ $company->description }}</p>
             @endif
 
-            <dl class="mt-8 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-3">
+            <dl class="mt-8 grid gap-4 border-t border-line/10 pt-6 text-sm sm:grid-cols-3">
                 @if ($company->sector)<div><dt class="text-xs uppercase tracking-widest text-ink-muted">Setor</dt><dd class="mt-1 font-semibold text-ink">{{ $company->sector }}</dd></div>@endif
                 @if ($company->headquarters)<div><dt class="text-xs uppercase tracking-widest text-ink-muted">Sede</dt><dd class="mt-1 font-semibold text-ink">{{ $company->headquarters }}</dd></div>@endif
                 @if ($company->founded_year)<div><dt class="text-xs uppercase tracking-widest text-ink-muted">Fundação</dt><dd class="mt-1 font-semibold text-ink">{{ $company->founded_year }}</dd></div>@endif

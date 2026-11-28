@@ -39,7 +39,7 @@
         </section>
 
         <section class="cv-card overflow-hidden">
-            <div class="border-b border-line bg-ink/5 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
+            <div class="border-b border-line/10 bg-ink/5 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
                 Pré-visualização
             </div>
             @include('candidate.cv.partials.document')

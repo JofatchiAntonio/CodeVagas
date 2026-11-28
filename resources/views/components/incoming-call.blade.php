@@ -22,7 +22,7 @@
             </div>
 
             <p class="mt-3 text-sm text-ink-muted" x-text="call?.job_title ? 'Sobre a vaga: ' + call.job_title : ''"></p>
-            <p x-show="error" x-text="error" class="mt-3 text-xs text-red-600"></p>
+            <p x-show="error" x-text="error" class="mt-3 text-xs text-rose-700"></p>
 
             <div class="mt-5 flex gap-2">
                 <button type="button" @click="respond('reject')" :disabled="busy" class="cv-btn cv-btn-ghost flex-1">Recusar</button>

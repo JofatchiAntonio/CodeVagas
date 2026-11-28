@@ -73,7 +73,7 @@
                                     @if ($isFavorite)
                                         @method('DELETE')
                                     @endif
-                                    <button type="submit" class="font-semibold text-accent hover:underline">{{ $isFavorite ? 'Remover dos favoritos' : 'Guardar nos favoritos' }}</button>
+                                    <button type="submit" class="cv-link">{{ $isFavorite ? 'Remover dos favoritos' : 'Guardar nos favoritos' }}</button>
                                 </form>
                                 <form action="{{ route('candidate.jobs.report', $job) }}" method="POST">
                                     @csrf
@@ -88,7 +88,7 @@
                             </div>
                         </div>
 
-                        <div class="flex shrink-0 flex-col gap-4 border-t border-line pt-5 lg:w-72 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                        <div class="flex shrink-0 flex-col gap-4 border-t border-line/10 pt-5 lg:w-72 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                             @if ($alreadyApplied)
                                 <span class="cv-badge cv-badge-success justify-center px-4 py-3 text-sm">Candidatura enviada</span>
                             @else
@@ -96,7 +96,7 @@
                                     @csrf
                                     <div>
                                         <label for="resume-{{ $job->id }}" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">Currículo (PDF ou DOCX)</label>
-                                        <input id="resume-{{ $job->id }}" type="file" name="resume" accept=".pdf,.docx" class="block w-full text-xs text-ink-muted file:mr-3 file:rounded-sm file:border file:border-line file:bg-surface file:px-3 file:py-2 file:text-xs file:font-semibold file:text-ink hover:file:border-ink/40" required>
+                                        <input id="resume-{{ $job->id }}" type="file" name="resume" accept=".pdf,.docx" class="block w-full text-xs text-ink-muted file:mr-3 file:rounded-sm file:border file:border-line/10 file:bg-surface file:px-3 file:py-2 file:text-xs file:font-semibold file:text-ink hover:file:border-ink/40" required>
                                     </div>
                                     <x-primary-button class="w-full">Candidatar-se <span aria-hidden="true">&rarr;</span></x-primary-button>
                                 </form>

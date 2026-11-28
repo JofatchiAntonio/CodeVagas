@@ -23,7 +23,7 @@
         @endif
 
         <div class="cv-card overflow-hidden">
-            <div class="border-b border-line bg-ink/5 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            <div class="border-b border-line/10 bg-ink/5 px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
                 Conversas
             </div>
             <div class="divide-y divide-line">

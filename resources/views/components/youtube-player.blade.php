@@ -1,7 +1,7 @@
 @props(['videoId', 'title' => 'Vídeo do YouTube'])
 
 @if($videoId)
-    <div class="aspect-video w-full overflow-hidden rounded-lg border border-line bg-black">
+    <div class="aspect-video w-full overflow-hidden rounded-lg border border-line/10 bg-black">
         <iframe class="h-full w-full"
                 src="{{ \App\Support\YouTube::embedUrl($videoId) }}"
                 title="{{ $title }}"

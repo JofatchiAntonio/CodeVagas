@@ -78,8 +78,8 @@
                     <legend class="text-sm font-semibold text-ink">Competências necessárias</legend>
                     <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($skills as $skill)
-                            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-line bg-ink/5 px-4 py-3">
-                                <input type="checkbox" name="skills[]" value="{{ $skill->id }}" @checked(in_array($skill->id, old('skills', $job->skills->pluck('id')->all()))) class="rounded-sm border-line text-accent focus:ring-accent">
+                            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-line/10 bg-ink/5 px-4 py-3">
+                                <input type="checkbox" name="skills[]" value="{{ $skill->id }}" @checked(in_array($skill->id, old('skills', $job->skills->pluck('id')->all()))) class="rounded-sm border-line/10 text-accent focus:ring-accent">
                                 <span class="text-sm text-ink">{{ $skill->name }}</span>
                             </label>
                         @endforeach
@@ -87,7 +87,7 @@
                     <x-input-error :messages="$errors->get('skills')" class="mt-2" />
                 </fieldset>
 
-                <div class="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col-reverse gap-3 border-t border-line/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <form action="{{ route('company.jobs.destroy', $job) }}" method="POST">
                         @csrf
                         @method('DELETE')

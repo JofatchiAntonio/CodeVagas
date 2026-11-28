@@ -23,7 +23,7 @@
                     <form action="{{ route('candidate.favorites.destroy', $job) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="cv-btn">Remover dos favoritos</button>
+                        <button type="submit" class="cv-btn cv-btn-ghost">Remover dos favoritos</button>
                     </form>
                 </div>
             </article>

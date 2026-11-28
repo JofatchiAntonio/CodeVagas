@@ -55,7 +55,7 @@
                         </div>
 
                         <div class="flex shrink-0 flex-col items-stretch gap-3">
-                            <a href="{{ route('company.jobs.show', $job) }}" class="flex items-center gap-2 rounded-md border border-line bg-ink/5 px-4 py-3 text-sm text-ink-muted transition hover:border-ink/30 hover:text-ink">
+                            <a href="{{ route('company.jobs.show', $job) }}" class="flex items-center gap-2 rounded-md border border-line/10 bg-ink/5 px-4 py-3 text-sm text-ink-muted transition hover:border-ink/30 hover:text-ink">
                                 <span class="font-display text-lg font-semibold text-ink">{{ $applicationCount }}</span>
                                 <span>{{ $applicationCount === 1 ? 'candidatura' : 'candidaturas' }}</span>
                                 <span aria-hidden="true" class="ml-1">&rarr;</span>

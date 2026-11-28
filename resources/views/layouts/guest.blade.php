@@ -8,12 +8,15 @@
         <title>{{ config('app.name', 'Laravel') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700|fraunces:400,500,600,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700,800|instrument-serif:400&display=swap" rel="stylesheet" />
+
+        @include('components.theme-init')
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-ink antialiased">
         <x-preloader />
+        <x-theme-toggle />
 
         <div class="min-h-screen bg-paper lg:grid lg:grid-cols-[1.05fr_1fr]">
             {{-- Painel editorial (tinta) --}}

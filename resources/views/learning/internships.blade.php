@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <a class="text-sm font-semibold text-accent hover:underline" href="{{ route('learning.index') }}">&larr; Formação</a>
+        <a class="cv-link text-sm" href="{{ route('learning.index') }}">&larr; Formação</a>
         <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">Estágios disponíveis</h2>
     </x-slot>
 
@@ -21,7 +21,7 @@
                                 @endforeach
                             </div>
                         @endif
-                        <a class="mt-4 inline-block text-sm font-semibold text-accent hover:underline" href="{{ route('candidate.jobs.index', ['q' => $job->title]) }}">Ver vaga &rarr;</a>
+                        <a class="cv-link mt-4 inline-block text-sm" href="{{ route('candidate.jobs.index', ['q' => $job->title]) }}">Ver vaga &rarr;</a>
                     </article>
                 @endforeach
             </div>

@@ -33,19 +33,40 @@
             @else
                 <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach($courses as $course)
-                        <article class="cv-card cv-card-hover p-6">
+                        @php($firstVideo = $course->firstVideoMaterial())
+                        <article class="cv-card cv-card-hover overflow-hidden">
                             @if($thumbnailUrl = $course->youtubeThumbnailUrl())
-                                <img class="mb-4 aspect-video w-full rounded-lg object-cover" src="{{ $thumbnailUrl }}" alt="" loading="lazy">
+                                <a class="group relative block aspect-video overflow-hidden bg-black"
+                                   href="{{ $firstVideo ? route('learning.materials.show', $firstVideo) : route('learning.courses.show', $course) }}"
+                                   aria-label="{{ $firstVideo ? 'Ver vídeo: '.$firstVideo->title : 'Ver curso: '.$course->title }}">
+                                    <img class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                                         src="{{ $thumbnailUrl }}" alt="" loading="lazy">
+                                    <span class="absolute inset-0 grid place-items-center bg-ink/20 transition group-hover:bg-ink/30">
+                                        <span class="grid h-12 w-12 place-items-center rounded-full bg-white/95 text-accent shadow-lg">
+                                            <svg class="ml-0.5 h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path d="M6.3 3.3a1 1 0 0 1 1.5-.87l9 5.7a1 1 0 0 1 0 1.74l-9 5.7a1 1 0 0 1-1.5-.87V3.3Z" />
+                                            </svg>
+                                        </span>
+                                    </span>
+                                </a>
                             @endif
-                            <span class="cv-badge cv-badge-neutral">{{ ucfirst(str_replace('_', ' ', $course->level ?: 'geral')) }}</span>
-                            <h4 class="mt-4 font-display text-xl font-semibold text-ink">
-                                <a class="hover:underline" href="{{ route('learning.courses.show', $course) }}">{{ $course->title }}</a>
-                            </h4>
-                            <p class="mt-2 text-sm leading-6 text-ink-muted">{{ Str::limit($course->description, 140) }}</p>
-                            <p class="mt-4 text-xs text-ink-muted">
-                                {{ $course->provider ?: 'CodeVagas' }}
-                                @if($course->duration_hours) · {{ $course->duration_hours }}h @endif
-                            </p>
+                            <div class="p-6">
+                                <span class="cv-badge cv-badge-neutral">{{ ucfirst(str_replace('_', ' ', $course->level ?: 'geral')) }}</span>
+                                <h4 class="mt-4 font-display text-xl font-semibold text-ink">
+                                    <a class="hover:underline" href="{{ route('learning.courses.show', $course) }}">{{ $course->title }}</a>
+                                </h4>
+                                <p class="mt-2 text-sm leading-6 text-ink-muted">{{ Str::limit($course->description, 140) }}</p>
+                                <p class="mt-4 text-xs text-ink-muted">
+                                    {{ $course->provider ?: 'CodeVagas' }}
+                                    @if($course->duration_hours) · {{ $course->duration_hours }}h @endif
+                                </p>
+                                @if($firstVideo)
+                                    <a class="cv-link mt-4 inline-flex text-sm"
+                                       href="{{ route('learning.materials.show', $firstVideo) }}">
+                                        Ver vídeo <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                @endif
+                            </div>
                         </article>
                     @endforeach
                 </div>
@@ -82,7 +103,7 @@
                         </article>
                     @endforeach
                 </div>
-                <a class="mt-4 inline-block text-sm font-semibold text-accent hover:underline" href="{{ route('learning.internships') }}">Ver todos os estágios &rarr;</a>
+                <a class="cv-link mt-4 inline-block text-sm" href="{{ route('learning.internships') }}">Ver todos os estágios &rarr;</a>
             </section>
         @endif
     </div>

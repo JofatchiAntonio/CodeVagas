@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <a class="text-sm font-semibold text-accent hover:underline" href="{{ route('learning.courses.show', $quiz->course) }}">&larr; {{ $quiz->course->title }}</a>
+        <a class="cv-link text-sm" href="{{ route('learning.courses.show', $quiz->course) }}">&larr; {{ $quiz->course->title }}</a>
         <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">{{ $quiz->title }}</h2>
     </x-slot>
 
@@ -43,7 +43,7 @@
                         <legend class="font-semibold text-ink">{{ $index + 1 }}. {{ $question->question }}</legend>
                         <div class="mt-4 space-y-2">
                             @foreach(($question->options ?? []) as $optionIndex => $option)
-                                <label class="flex items-start gap-3 rounded-md border border-line p-3 text-sm">
+                                <label class="flex items-start gap-3 rounded-md border border-line/10 p-3 text-sm">
                                     <input type="radio" name="answers[{{ $question->id }}]" value="{{ $optionIndex }}"
                                            @checked((string) $selected === (string) $optionIndex)>
                                     <span>{{ $option }}</span>

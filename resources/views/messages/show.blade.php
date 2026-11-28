@@ -52,16 +52,16 @@
                     </button>
                 </div>
             </div>
-            <p x-show="error" x-text="error" x-cloak class="mt-3 text-sm text-red-600"></p>
+            <p x-show="error" x-text="error" x-cloak class="mt-3 text-sm text-rose-700"></p>
         </div>
 
         <section class="cv-card p-6 sm:p-8">
             <div class="space-y-4">
                 @forelse ($application->messages as $message)
                     <div class="flex {{ $message->sender_id === auth()->id() ? 'justify-end' : 'justify-start' }}">
-                        <div class="max-w-[85%] rounded-md border border-line px-4 py-3 sm:max-w-xl">
-                            <p class="text-xs font-semibold text-ink-muted">{{ $message->sender->name }}</p>
-                            <p class="mt-1 whitespace-pre-line text-sm text-ink">{{ $message->body }}</p>
+                        <div class="min-w-0 max-w-[85%] rounded-md border border-line/10 px-4 py-3 sm:max-w-xl">
+                            <p class="break-words text-xs font-semibold text-ink-muted">{{ $message->sender->name }}</p>
+                            <p class="mt-1 break-words whitespace-pre-line text-sm text-ink">{{ $message->body }}</p>
                             <p class="mt-2 text-xs text-ink-muted">{{ $message->created_at->format('d/m/Y H:i') }}</p>
                         </div>
                     </div>

@@ -3,6 +3,8 @@ import forms from '@tailwindcss/forms';
 
 /** @type {import('tailwindcss').Config} */
 export default {
+    darkMode: 'class',
+
     future: {
         hoverOnlyWhenSupported: true,
     },
@@ -35,14 +37,14 @@ export default {
                 },
             },
             borderRadius: {
-                sm: '0.125rem',
-                DEFAULT: '0.25rem',
-                md: '0.375rem',
-                lg: '0.5rem',
+                sm: '0.25rem',
+                DEFAULT: '0.5rem',
+                md: '0.625rem',
+                lg: '0.875rem',
             },
             boxShadow: {
-                card: '0 1px 0 0 rgb(var(--line) / 0.55), 0 10px 24px -22px rgb(var(--ink) / 0.55)',
-                lift: '0 22px 40px -28px rgb(var(--ink) / 0.55)',
+                card: '0 1px 2px 0 rgb(var(--ink) / 0.06), 0 12px 28px -24px rgb(var(--ink) / 0.35)',
+                lift: '0 18px 36px -26px rgb(var(--ink) / 0.45)',
                 hard: '3px 3px 0 0 rgb(var(--ink) / 1)',
             },
         },

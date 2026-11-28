@@ -37,7 +37,7 @@
                 @endif
             </div>
             @if ($company->isVerified() && $company->slug)
-                <a href="{{ route('companies.show', $company) }}" class="cv-btn">Ver página pública</a>
+                <a href="{{ route('companies.show', $company) }}" class="cv-btn cv-btn-ghost">Ver página pública</a>
             @endif
         </div>
 
@@ -80,7 +80,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <x-input-label for="logo" value="Logótipo" />
-                        <input id="logo" type="file" name="logo" accept=".jpg,.jpeg,.png,.webp" class="block w-full text-xs text-ink-muted">
+                        <input id="logo" type="file" name="logo" accept=".jpg,.jpeg,.png,.webp" class="cv-file-input">
                         <x-input-error :messages="$errors->get('logo')" class="mt-2" />
                     </div>
                 </div>
@@ -101,7 +101,7 @@
                 @csrf
                 <div>
                     <x-input-label for="documents" value="Documentos (até 5)" />
-                    <input id="documents" type="file" name="documents[]" multiple accept=".pdf,.jpg,.jpeg,.png" class="block w-full text-xs text-ink-muted">
+                    <input id="documents" type="file" name="documents[]" multiple accept=".pdf,.jpg,.jpeg,.png" class="cv-file-input">
                     <x-input-error :messages="$errors->get('documents')" class="mt-2" />
                 </div>
                 <div>

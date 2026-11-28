@@ -68,7 +68,7 @@
                 </div>
 
                 <label class="flex items-center gap-3 text-sm text-ink">
-                    <input type="checkbox" name="available_for_internship" value="1" @checked(old('available_for_internship', $candidate->available_for_internship)) class="rounded-sm border-line text-accent focus:ring-accent">
+                    <input type="checkbox" name="available_for_internship" value="1" @checked(old('available_for_internship', $candidate->available_for_internship)) class="rounded-sm border-line/10 text-accent focus:ring-accent">
                     Disponível para estágio
                 </label>
 
@@ -76,8 +76,8 @@
                     <legend class="text-sm font-semibold text-ink">Competências técnicas</legend>
                     <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($skills as $skill)
-                            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-line bg-ink/5 px-4 py-3 hover:border-accent/40">
-                                <input type="checkbox" name="skills[]" value="{{ $skill->id }}" @checked(in_array($skill->id, old('skills', $candidate->skills->pluck('id')->all()))) class="rounded-sm border-line text-accent focus:ring-accent">
+                            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-line/10 bg-ink/5 px-4 py-3 hover:border-accent/40">
+                                <input type="checkbox" name="skills[]" value="{{ $skill->id }}" @checked(in_array($skill->id, old('skills', $candidate->skills->pluck('id')->all()))) class="rounded-sm border-line/10 text-accent focus:ring-accent">
                                 <span class="text-sm text-ink">{{ $skill->name }}</span>
                             </label>
                         @endforeach
@@ -107,7 +107,7 @@
                 @csrf
                 <div class="flex-1">
                     <x-input-label for="resume" value="Ficheiro PDF ou DOCX" />
-                    <input id="resume" type="file" name="resume" accept=".pdf,.docx" class="block w-full text-xs text-ink-muted file:mr-3 file:rounded-sm file:border file:border-line file:bg-surface file:px-3 file:py-2 file:text-xs file:font-semibold file:text-ink">
+                    <input id="resume" type="file" name="resume" accept=".pdf,.docx" class="cv-file-input">
                 </div>
                 <x-primary-button>Guardar currículo</x-primary-button>
             </form>
@@ -123,29 +123,41 @@
         </section>
 
         <section id="formacao" class="cv-card p-6 sm:p-8">
-            <h2 class="font-display text-2xl font-semibold text-ink">Formação académica</h2>
-            <div class="mt-5 space-y-4">
+            <p class="cv-eyebrow">Histórico</p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-ink">Formação académica</h2>
+            <div class="mt-6 space-y-4">
                 @forelse ($candidate->educations as $education)
-                    <div class="rounded-md border border-line p-4">
+                    <div class="rounded-md border border-line/10 bg-paper p-4">
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                            <div>
-                                <h3 class="font-semibold text-ink">{{ $education->institution }}</h3>
-                                <p class="text-sm text-ink-muted">{{ $education->degree }} {{ $education->field_of_study ? '· '.$education->field_of_study : '' }}</p>
+                            <div class="min-w-0">
+                                <h3 class="break-words font-semibold text-ink">{{ $education->institution }}</h3>
+                                <p class="mt-1 break-words text-sm text-ink-muted">{{ $education->degree }} {{ $education->field_of_study ? '· '.$education->field_of_study : '' }}</p>
                                 <p class="mt-1 text-xs text-ink-muted">{{ $education->start_date?->format('m/Y') }} — {{ $education->is_current ? 'atual' : $education->end_date?->format('m/Y') }}</p>
                             </div>
                             <form action="{{ route('candidate.educations.destroy', $education) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-xs font-semibold text-rose-700 hover:underline">Remover</button>
+                                <button type="submit" class="cv-link text-xs text-rose-700">Remover</button>
                             </form>
                         </div>
-                        <form action="{{ route('candidate.educations.update', $education) }}" method="POST" class="mt-4 grid gap-2 sm:grid-cols-4">
+                        <form action="{{ route('candidate.educations.update', $education) }}" method="POST" class="mt-4 grid gap-4 sm:grid-cols-4">
                             @csrf
                             @method('PATCH')
-                            <x-text-input name="institution" :value="$education->institution" placeholder="Instituição" />
-                            <x-text-input name="degree" :value="$education->degree" placeholder="Grau" />
-                            <x-text-input name="field_of_study" :value="$education->field_of_study" placeholder="Área" />
-                            <x-primary-button>Atualizar</x-primary-button>
+                            <div class="min-w-0">
+                                <x-input-label for="education-institution-{{ $education->id }}" value="Instituição" />
+                                <x-text-input id="education-institution-{{ $education->id }}" name="institution" :value="$education->institution" />
+                            </div>
+                            <div class="min-w-0">
+                                <x-input-label for="education-degree-{{ $education->id }}" value="Grau" />
+                                <x-text-input id="education-degree-{{ $education->id }}" name="degree" :value="$education->degree" />
+                            </div>
+                            <div class="min-w-0">
+                                <x-input-label for="education-field-{{ $education->id }}" value="Área" />
+                                <x-text-input id="education-field-{{ $education->id }}" name="field_of_study" :value="$education->field_of_study" />
+                            </div>
+                            <div class="flex items-end">
+                                <x-primary-button class="w-full justify-center px-3 py-2 text-xs">Atualizar</x-primary-button>
+                            </div>
                         </form>
                     </div>
                 @empty
@@ -153,40 +165,69 @@
                 @endforelse
             </div>
 
-            <form action="{{ route('candidate.educations.store') }}" method="POST" class="mt-6 grid gap-3 sm:grid-cols-2">
+            <form action="{{ route('candidate.educations.store') }}" method="POST" class="mt-8 grid gap-4 border-t border-line/10 pt-6 sm:grid-cols-2">
                 @csrf
-                <x-text-input name="institution" :value="old('institution')" placeholder="Instituição *" required />
-                <x-text-input name="degree" :value="old('degree')" placeholder="Grau" />
-                <x-text-input name="field_of_study" :value="old('field_of_study')" placeholder="Área de estudo" />
-                <x-text-input name="start_date" type="date" :value="old('start_date')" />
-                <x-text-input name="end_date" type="date" :value="old('end_date')" />
-                <x-primary-button>Adicionar formação</x-primary-button>
+                <div class="min-w-0">
+                    <x-input-label for="new-education-institution" value="Instituição *" />
+                    <x-text-input id="new-education-institution" name="institution" :value="old('institution')" required />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-education-degree" value="Grau" />
+                    <x-text-input id="new-education-degree" name="degree" :value="old('degree')" />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-education-field" value="Área de estudo" />
+                    <x-text-input id="new-education-field" name="field_of_study" :value="old('field_of_study')" />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-education-start" value="Início" />
+                    <x-text-input id="new-education-start" name="start_date" type="date" :value="old('start_date')" />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-education-end" value="Fim" />
+                    <x-text-input id="new-education-end" name="end_date" type="date" :value="old('end_date')" />
+                </div>
+                <div class="flex items-end">
+                    <x-primary-button class="w-full justify-center sm:w-auto">Adicionar formação</x-primary-button>
+                </div>
             </form>
         </section>
 
         <section id="experiencia" class="cv-card p-6 sm:p-8">
-            <h2 class="font-display text-2xl font-semibold text-ink">Experiência profissional</h2>
-            <div class="mt-5 space-y-4">
+            <p class="cv-eyebrow">Histórico</p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-ink">Experiência profissional</h2>
+            <div class="mt-6 space-y-4">
                 @forelse ($candidate->experiences as $experience)
-                    <div class="rounded-md border border-line p-4">
+                    <div class="rounded-md border border-line/10 bg-paper p-4">
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                            <div>
-                                <h3 class="font-semibold text-ink">{{ $experience->role }} · {{ $experience->company }}</h3>
+                            <div class="min-w-0">
+                                <h3 class="break-words font-semibold text-ink">{{ $experience->role }} · {{ $experience->company }}</h3>
                                 <p class="mt-1 text-xs text-ink-muted">{{ $experience->start_date?->format('m/Y') }} — {{ $experience->is_current ? 'atual' : $experience->end_date?->format('m/Y') }}</p>
                             </div>
                             <form action="{{ route('candidate.experiences.destroy', $experience) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-xs font-semibold text-rose-700 hover:underline">Remover</button>
+                                <button type="submit" class="cv-link text-xs text-rose-700">Remover</button>
                             </form>
                         </div>
-                        <form action="{{ route('candidate.experiences.update', $experience) }}" method="POST" class="mt-4 grid gap-2 sm:grid-cols-4">
+                        <form action="{{ route('candidate.experiences.update', $experience) }}" method="POST" class="mt-4 grid gap-4 sm:grid-cols-4">
                             @csrf
                             @method('PATCH')
-                            <x-text-input name="company" :value="$experience->company" placeholder="Empresa" />
-                            <x-text-input name="role" :value="$experience->role" placeholder="Função" />
-                            <x-text-input name="start_date" type="date" :value="$experience->start_date?->toDateString()" />
-                            <x-primary-button>Atualizar</x-primary-button>
+                            <div class="min-w-0">
+                                <x-input-label for="experience-company-{{ $experience->id }}" value="Empresa" />
+                                <x-text-input id="experience-company-{{ $experience->id }}" name="company" :value="$experience->company" />
+                            </div>
+                            <div class="min-w-0">
+                                <x-input-label for="experience-role-{{ $experience->id }}" value="Função" />
+                                <x-text-input id="experience-role-{{ $experience->id }}" name="role" :value="$experience->role" />
+                            </div>
+                            <div class="min-w-0">
+                                <x-input-label for="experience-start-{{ $experience->id }}" value="Início" />
+                                <x-text-input id="experience-start-{{ $experience->id }}" name="start_date" type="date" :value="$experience->start_date?->toDateString()" />
+                            </div>
+                            <div class="flex items-end">
+                                <x-primary-button class="w-full justify-center px-3 py-2 text-xs">Atualizar</x-primary-button>
+                            </div>
                         </form>
                     </div>
                 @empty
@@ -194,34 +235,49 @@
                 @endforelse
             </div>
 
-            <form action="{{ route('candidate.experiences.store') }}" method="POST" class="mt-6 grid gap-3 sm:grid-cols-2">
+            <form action="{{ route('candidate.experiences.store') }}" method="POST" class="mt-8 grid gap-4 border-t border-line/10 pt-6 sm:grid-cols-2">
                 @csrf
-                <x-text-input name="company" :value="old('company')" placeholder="Empresa *" required />
-                <x-text-input name="role" :value="old('role')" placeholder="Função *" required />
-                <x-text-input name="start_date" type="date" :value="old('start_date')" />
-                <x-text-input name="end_date" type="date" :value="old('end_date')" />
-                <x-primary-button>Adicionar experiência</x-primary-button>
+                <div class="min-w-0">
+                    <x-input-label for="new-experience-company" value="Empresa *" />
+                    <x-text-input id="new-experience-company" name="company" :value="old('company')" required />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-experience-role" value="Função *" />
+                    <x-text-input id="new-experience-role" name="role" :value="old('role')" required />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-experience-start" value="Início" />
+                    <x-text-input id="new-experience-start" name="start_date" type="date" :value="old('start_date')" />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-experience-end" value="Fim" />
+                    <x-text-input id="new-experience-end" name="end_date" type="date" :value="old('end_date')" />
+                </div>
+                <div class="flex items-end">
+                    <x-primary-button class="w-full justify-center sm:w-auto">Adicionar experiência</x-primary-button>
+                </div>
             </form>
         </section>
 
         <section id="portfolio" class="cv-card p-6 sm:p-8">
-            <h2 class="font-display text-2xl font-semibold text-ink">Portfólio profissional</h2>
-            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <p class="cv-eyebrow">Trabalhos</p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-ink">Portfólio profissional</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
                 @forelse ($candidate->portfolioProjects as $project)
-                    <div class="rounded-md border border-line p-4">
-                        <h3 class="font-semibold text-ink">{{ $project->title }}</h3>
-                        <p class="mt-1 text-sm text-ink-muted">{{ $project->description }}</p>
-                        <div class="mt-3 flex gap-4 text-xs">
+                    <div class="min-w-0 rounded-md border border-line/10 bg-paper p-4">
+                        <h3 class="break-words font-semibold text-ink">{{ $project->title }}</h3>
+                        <p class="mt-1 break-words text-sm text-ink-muted">{{ $project->description }}</p>
+                        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
                             @if ($project->url && \Illuminate\Support\Str::startsWith($project->url, ['http://', 'https://']))
-                                <a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent">Ver projeto</a>
+                                <a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer" class="cv-link text-xs">Ver projeto</a>
                             @endif
                             @if ($project->repository_url && \Illuminate\Support\Str::startsWith($project->repository_url, ['http://', 'https://']))
-                                <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent">Código</a>
+                                <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer" class="cv-link text-xs">Código</a>
                             @endif
                             <form action="{{ route('candidate.portfolio.destroy', $project) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="font-semibold text-rose-700">Remover</button>
+                                <button type="submit" class="cv-link text-xs text-rose-700">Remover</button>
                             </form>
                         </div>
                     </div>
@@ -230,14 +286,31 @@
                 @endforelse
             </div>
 
-            <form action="{{ route('candidate.portfolio.store') }}" method="POST" class="mt-6 grid gap-3 sm:grid-cols-2">
+            <form action="{{ route('candidate.portfolio.store') }}" method="POST" class="mt-8 grid gap-4 border-t border-line/10 pt-6 sm:grid-cols-2">
                 @csrf
-                <x-text-input name="title" :value="old('title')" placeholder="Título do projeto *" required />
-                <x-text-input name="technologies" :value="old('technologies')" placeholder="Tecnologias" />
-                <x-text-input name="url" type="url" :value="old('url')" placeholder="URL do projeto" />
-                <x-text-input name="repository_url" type="url" :value="old('repository_url')" placeholder="URL do repositório" />
-                <textarea name="description" rows="2" class="cv-input sm:col-span-2" placeholder="Descrição">{{ old('description') }}</textarea>
-                <x-primary-button>Adicionar projeto</x-primary-button>
+                <div class="min-w-0">
+                    <x-input-label for="new-project-title" value="Título do projeto *" />
+                    <x-text-input id="new-project-title" name="title" :value="old('title')" required />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-project-technologies" value="Tecnologias" />
+                    <x-text-input id="new-project-technologies" name="technologies" :value="old('technologies')" />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-project-url" value="URL do projeto" />
+                    <x-text-input id="new-project-url" name="url" type="url" :value="old('url')" />
+                </div>
+                <div class="min-w-0">
+                    <x-input-label for="new-project-repository" value="URL do repositório" />
+                    <x-text-input id="new-project-repository" name="repository_url" type="url" :value="old('repository_url')" />
+                </div>
+                <div class="min-w-0 sm:col-span-2">
+                    <x-input-label for="new-project-description" value="Descrição" />
+                    <textarea id="new-project-description" name="description" rows="2" class="cv-input">{{ old('description') }}</textarea>
+                </div>
+                <div class="flex items-end sm:col-span-2">
+                    <x-primary-button>Adicionar projeto</x-primary-button>
+                </div>
             </form>
         </section>
     </div>

@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <a class="text-sm font-semibold text-accent hover:underline" href="{{ route('learning.index') }}">&larr; Formação</a>
+        <a class="cv-link text-sm" href="{{ route('learning.index') }}">&larr; Formação</a>
         <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">Competências recomendadas</h2>
     </x-slot>
 
@@ -24,7 +24,7 @@
                             <ul class="mt-4 space-y-2 text-sm">
                                 @foreach($skill['courses'] as $course)
                                     <li>
-                                        <a class="font-semibold text-accent hover:underline" href="{{ route('learning.courses.show', $course) }}">{{ $course->title }}</a>
+                                        <a class="cv-link" href="{{ route('learning.courses.show', $course) }}">{{ $course->title }}</a>
                                     </li>
                                 @endforeach
                             </ul>

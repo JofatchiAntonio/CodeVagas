@@ -55,7 +55,7 @@
                 <h2 class="font-display text-2xl font-semibold text-ink">Candidaturas recentes</h2>
                 <div class="mt-5 space-y-4">
                     @forelse ($recentApplications as $application)
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 last:border-0 last:pb-0">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line/10 pb-4 last:border-0 last:pb-0">
                             <div>
                                 <a href="{{ route('company.candidates.show', $application->candidate) }}" class="font-semibold text-ink hover:text-accent">
                                     {{ $application->candidate->user->name }}
@@ -77,7 +77,7 @@
                 <h2 class="font-display text-2xl font-semibold text-ink">Próximas entrevistas</h2>
                 <div class="mt-5 space-y-4">
                     @forelse ($upcomingInterviews as $interview)
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 last:border-0 last:pb-0">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line/10 pb-4 last:border-0 last:pb-0">
                             <div>
                                 <p class="font-semibold text-ink">{{ $interview->application->candidate->user->name }}</p>
                                 <p class="text-xs text-ink-muted">{{ $interview->scheduled_at?->format('d/m/Y H:i') }} · {{ $interview->job->title }}</p>

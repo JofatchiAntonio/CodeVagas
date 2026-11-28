@@ -19,7 +19,7 @@
         <x-primary-button class="w-full">Enviar link de recuperação</x-primary-button>
     </form>
 
-    <p class="mt-7 border-t border-line pt-6 text-center text-sm text-ink-muted">
+    <p class="mt-7 border-t border-line/10 pt-6 text-center text-sm text-ink-muted">
         Lembrou-se da palavra-passe?
         <a href="{{ route('login') }}" class="font-semibold text-accent underline-offset-4 transition hover:underline">Voltar a entrar</a>
     </p>

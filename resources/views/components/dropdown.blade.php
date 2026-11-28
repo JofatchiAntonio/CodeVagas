@@ -28,7 +28,7 @@ $width = match ($width) {
             class="absolute z-50 mt-2 {{ $width }} rounded-md shadow-lift {{ $alignmentClasses }}"
             style="display: none;"
             @click="open = false">
-        <div class="overflow-hidden rounded-md border border-line ring-1 ring-line {{ $contentClasses }}">
+        <div class="overflow-hidden rounded-md border border-line/10 ring-1 ring-line {{ $contentClasses }}">
             {{ $content }}
         </div>
     </div>

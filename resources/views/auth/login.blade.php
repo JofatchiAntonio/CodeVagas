@@ -28,7 +28,7 @@
         </div>
 
         <label for="remember_me" class="inline-flex items-center gap-2.5">
-            <input id="remember_me" type="checkbox" class="rounded-sm border-line text-accent shadow-sm focus:ring-accent" name="remember">
+            <input id="remember_me" type="checkbox" class="rounded-sm border-line/10 text-accent shadow-sm focus:ring-accent" name="remember">
             <span class="text-sm text-ink-muted">Manter sessão iniciada</span>
         </label>
 
@@ -36,7 +36,7 @@
     </form>
 
     @if (Route::has('register'))
-        <p class="mt-7 border-t border-line pt-6 text-center text-sm text-ink-muted">
+        <p class="mt-7 border-t border-line/10 pt-6 text-center text-sm text-ink-muted">
             Ainda não tem conta?
             <a href="{{ route('register') }}" class="font-semibold text-accent underline-offset-4 transition hover:underline">Criar conta gratuita</a>
         </p>

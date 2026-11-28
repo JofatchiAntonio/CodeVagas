@@ -19,7 +19,7 @@ class LearningController extends Controller
 {
     public function index(SkillRecommendationService $skillRecommendations): View
     {
-        $courses = Course::where('is_published', true)->latest()->get();
+        $courses = Course::where('is_published', true)->with('materials')->latest()->get();
         $paths = LearningPath::latest()->get();
         $internships = Job::visibleToCandidates()
             ->where('experience_level', 'internship')
